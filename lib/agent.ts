@@ -1,14 +1,15 @@
 // Server-only: starts tasks and follows them, using fal or the practice agent.
-import { AgentRequestError, type AgentResponseView } from "@fal-ai/client";
+import { AgentRequestError, type AgentInputContent, type AgentResponseView } from "@fal-ai/client";
 import { getFalClient, SKILL_NAME } from "./fal";
 import { createPracticeTask, streamPracticeTask } from "./practice";
-import type { ErrorCode, Snapshot, TaskRequest } from "./types";
+import type { Attachment, ErrorCode, Snapshot, TaskRequest } from "./types";
 
 export const isPracticeMode = () => process.env.PRACTICE_MODE === "true";
 
 const LANGUAGE_NAMES = { en: "English", hi: "Hindi", kn: "Kannada", mr: "Marathi" };
 
-export async function createTask({ key, language, text, conversationId }: TaskRequest) {
+export async function createTask(task: TaskRequest) {
+  const { key, language, text, conversationId, attachment } = task;
   if (isPracticeMode()) return createPracticeTask(language);
   const response = await getFalClient().agent.responses.create(
     {
@@ -18,6 +19,7 @@ export async function createTask({ key, language, text, conversationId }: TaskRe
           content: [
             { type: "input_text", text: `Reply in ${LANGUAGE_NAMES[language]}.` },
             { type: "input_text", text },
+            ...(attachment ? [toContent(attachment)] : []),
           ],
         },
       ],
@@ -27,6 +29,12 @@ export async function createTask({ key, language, text, conversationId }: TaskRe
     { idempotencyKey: key },
   );
   return response.id;
+}
+
+function toContent({ kind, url }: Attachment): AgentInputContent {
+  return kind === "image"
+    ? { type: "input_image", image_url: url }
+    : { type: "input_file", file_url: url };
 }
 
 /** Follows an existing task. Watching never starts or re-runs anything. */
@@ -72,10 +80,13 @@ function toSnapshot(view: AgentResponseView): Snapshot {
 export function toErrorCode(error: unknown): ErrorCode {
   console.error(error);
   if (error instanceof Error && error.message.startsWith("FAL_KEY")) return "missingKey";
-  if (!(error instanceof AgentRequestError)) return "failed";
-  if (error.message.includes("locked")) return "account";
-  if (error.status === 401 || error.status === 403) return "auth";
-  if (error.status === 429) return "busy";
-  if (error.status === undefined || error.status >= 500) return "connection";
-  return "failed";
+  if (!(error instanceof Error)) return "failed";
+  // Task errors and upload errors both carry the HTTP status.
+  const { status, body } = error as { status?: number; body?: { detail?: unknown } };
+  // Task errors say "locked" in the message, upload errors in the reply body.
+  if (`${error.message} ${body?.detail}`.includes("locked")) return "account";
+  if (status === 401 || status === 403) return "auth";
+  if (status === 429) return "busy";
+  if (error instanceof AgentRequestError && status === undefined) return "connection";
+  return status !== undefined && status >= 500 ? "connection" : "failed";
 }

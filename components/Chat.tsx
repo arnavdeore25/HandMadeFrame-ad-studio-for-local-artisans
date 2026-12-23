@@ -1,8 +1,11 @@
 "use client";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import { isLanguage, STRINGS, type Language } from "@/lib/i18n";
+import { AddFile } from "./AddFile";
+import { Composer } from "./Composer";
 import { LanguagePicker } from "./LanguagePicker";
 import { Message } from "./Message";
+import { useAttachment } from "./useAttachment";
 import { useChat } from "./useChat";
 
 export function Chat({ practice }: { practice: boolean }) {
@@ -11,6 +14,7 @@ export function Chat({ practice }: { practice: boolean }) {
   const [text, setText] = useState("");
   const [picking, setPicking] = useState(false); // language page reopened
   const { turns, busy, send, retry } = useChat();
+  const files = useAttachment();
 
   const end = useRef<HTMLDivElement>(null);
 
@@ -38,11 +42,11 @@ export function Chat({ practice }: { practice: boolean }) {
   if (language === null || picking) return <LanguagePicker onPick={chooseLanguage} />;
   const t = STRINGS[language];
 
-  function submit(event: FormEvent) {
-    event.preventDefault();
-    if (busy || !text.trim() || !language) return;
-    send(text.trim(), language);
+  function submit() {
+    if (busy || files.uploading || !text.trim() || !language) return;
+    send(text.trim(), language, files.attachment);
     setText("");
+    files.clear();
   }
 
   return (
@@ -65,6 +69,12 @@ export function Chat({ practice }: { practice: boolean }) {
           <div className="empty">
             <h2>{t.greeting}</h2>
             <p className="text-stone-600">{t.greetingSub}</p>
+            <AddFile
+              label={t.addPhoto}
+              className="bg-amber-700 text-white border-amber-700"
+              onFile={files.addFile}
+            />
+            <p className="text-stone-500">{t.linkHint}</p>
             {t.examples.map((example) => (
               <button
                 key={example}
@@ -86,22 +96,14 @@ export function Chat({ practice }: { practice: boolean }) {
         ))}
       </section>
 
-      <form className="composer bg-amber-50" onSubmit={submit}>
-        <input
-          className="border-stone-300 bg-white"
-          value={text}
-          maxLength={2000}
-          placeholder={t.inputPlaceholder}
-          aria-label={t.inputPlaceholder}
-          onChange={(event) => setText(event.target.value)}
-        />
-        <button
-          className="send bg-amber-700 text-white disabled:bg-stone-300"
-          disabled={busy || !text.trim()}
-        >
-          {t.send}
-        </button>
-      </form>
+      <Composer
+        t={t}
+        text={text}
+        setText={setText}
+        files={files}
+        busy={busy}
+        onSubmit={submit}
+      />
       <div ref={end} />
     </main>
   );

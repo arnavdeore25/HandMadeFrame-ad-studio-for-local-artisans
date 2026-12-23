@@ -1,12 +1,18 @@
 // Shapes shared by the browser and the server.
 import type { Language } from "./i18n";
 
+export interface Attachment {
+  kind: "image" | "video";
+  url: string;
+}
+
 /** What the browser sends to start a task. It is saved so a retry sends the same thing. */
 export interface TaskRequest {
   key: string; // repeat-safe (idempotency) key: the same key never starts a second task
   language: Language;
   text: string;
   conversationId?: string;
+  attachment?: Attachment;
 }
 
 /** The part of an agent response the screen needs. Each one replaces the last. */
@@ -26,4 +32,8 @@ export type ErrorCode =
   | "busy"
   | "failed"
   | "connection"
-  | "badRequest";
+  | "badRequest"
+  | "fileType"
+  | "fileTooBig"
+  | "link"
+  | "uploadFailed";

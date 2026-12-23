@@ -3,12 +3,12 @@
   "appName": "Artisan Ad Studio",
   "languageLabel": "Language",
   "greeting": "Show your handmade work at its best",
-  "greetingSub": "Tell me what you want, or tap an example.",
+  "greetingSub": "Add a photo of your work, then say what it is for.",
   "examples": [
-    "A warm festive background for my clay diyas",
-    "A sunny, natural scene for a handwoven basket",
-    "An elegant table setting for my scented candles",
-    "A colourful stall backdrop for my handmade jewellery"
+    "Make this photo look good for WhatsApp",
+    "Make this photo look good for Instagram",
+    "Give this a warm festive feel",
+    "Show this in a natural setting for my online shop"
   ],
   "inputPlaceholder": "Write what you want",
   "send": "Send",
@@ -25,6 +25,18 @@
     "busy": "Too many requests just now. Wait a minute, then try again.",
     "failed": "That did not work. Please try again.",
     "connection": "The connection was lost. Check your internet, then try again.",
-    "badRequest": "That message could not be sent. Try a shorter one."
-  }
+    "badRequest": "That message could not be sent. Try a shorter one.",
+    "fileType": "This kind of file cannot be used. Choose a JPG, PNG or WEBP photo, or an MP4, MOV or WEBM video.",
+    "fileTooBig": "This file is too big. Photos can be up to 20 MB and videos up to 4 MB.",
+    "link": "That link could not be used. It must go straight to a picture or video and start with https.",
+    "uploadFailed": "Your file could not be added. Please try again."
+  },
+  "addPhoto": "Add a photo of your work",
+  "addPhotoShort": "Photo",
+  "linkHint": "You can also paste a picture or video link in the box below.",
+  "uploading": "Adding your file…",
+  "remove": "Remove",
+  "yourFile": "Your file",
+  "yourPhoto": "Your photo",
+  "download": "Download"
 }

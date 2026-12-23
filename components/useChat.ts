@@ -2,7 +2,7 @@
 // Sends messages and follows the running task.
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Language } from "@/lib/i18n";
-import type { ErrorCode, Snapshot, TaskRequest } from "@/lib/types";
+import type { Attachment, ErrorCode, Snapshot, TaskRequest } from "@/lib/types";
 
 /** One user message and what came back for it. */
 export interface Turn {
@@ -10,6 +10,7 @@ export interface Turn {
   taskId?: string;
   reply?: Snapshot;
   error?: ErrorCode;
+  original?: string; // the uploaded photo that results are compared with
 }
 
 // The unfinished turn is saved here, so a refresh follows it instead of starting again.
@@ -31,7 +32,13 @@ export function useChat() {
   const update = useCallback((turn: Turn) => {
     setTurns((all) => [...all.slice(0, -1), turn]);
     if (isFinished(turn)) localStorage.removeItem(PENDING);
-    else localStorage.setItem(PENDING, JSON.stringify({ ...turn, error: undefined }));
+    else {
+      try {
+        localStorage.setItem(PENDING, JSON.stringify({ ...turn, error: undefined }));
+      } catch {
+        // Storage is full (only large practice files). The task still runs.
+      }
+    }
   }, []);
 
   const start = useCallback(
@@ -98,12 +105,15 @@ export function useChat() {
     !isFinished(last) &&
     (!last.error || (last.error === "connection" && last.taskId !== undefined));
 
-  function send(text: string, language: Language) {
+  function send(text: string, language: Language, attachment?: Attachment) {
     // A reply that is waiting on a question cannot be continued yet, so start fresh.
     const conversationId = last?.reply?.state === "done" ? last.reply.conversationId : undefined;
-    const request = { key: crypto.randomUUID(), language, text, conversationId };
-    setTurns((all) => [...all, { request }]);
-    void start({ request });
+    const request = { key: crypto.randomUUID(), language, text, conversationId, attachment };
+    // A follow-up without a new photo still compares with the earlier one.
+    const original =
+      attachment?.kind === "image" ? attachment.url : conversationId ? last?.original : undefined;
+    setTurns((all) => [...all, { request, original }]);
+    void start({ request, original });
   }
 
   function retry() {
@@ -112,7 +122,7 @@ export function useChat() {
     const failed = last.reply?.state === "failed" || last.error === "failed";
     void start(
       failed
-        ? { request: { ...last.request, key: crypto.randomUUID() } }
+        ? { request: { ...last.request, key: crypto.randomUUID() }, original: last.original }
         : { ...last, error: undefined },
     );
   }

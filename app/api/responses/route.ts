@@ -1,17 +1,27 @@
-import { createTask, toErrorCode } from "@/lib/agent";
+import { createTask, isPracticeMode, toErrorCode } from "@/lib/agent";
 import { isLanguage } from "@/lib/i18n";
-import type { TaskRequest } from "@/lib/types";
+import type { Attachment, TaskRequest } from "@/lib/types";
 
 const ID = /^[\w-]{1,100}$/;
 
+function parseAttachment(value: unknown): Attachment | null {
+  const { kind, url } = (value ?? {}) as Record<string, unknown>;
+  if ((kind !== "image" && kind !== "video") || typeof url !== "string") return null;
+  // Practice uploads are data addresses. Everything else must be a secure web address.
+  const allowed = url.startsWith("data:") ? isPracticeMode() : url.startsWith("https://");
+  return allowed ? { kind, url } : null;
+}
+
 function parse(body: unknown): TaskRequest | null {
-  const { key, language, text, conversationId } = (body ?? {}) as Record<string, unknown>;
+  const { key, language, text, conversationId, attachment } = (body ?? {}) as Record<string, unknown>;
   if (typeof key !== "string" || !ID.test(key) || !isLanguage(language)) return null;
   if (typeof text !== "string" || !text.trim() || text.length > 2000) return null;
   if (conversationId !== undefined && (typeof conversationId !== "string" || !ID.test(conversationId))) {
     return null;
   }
-  return { key, language, text, conversationId };
+  if (attachment === undefined) return { key, language, text, conversationId };
+  const parsed = parseAttachment(attachment);
+  return parsed && { key, language, text, conversationId, attachment: parsed };
 }
 
 /** Starts a task and returns its id straight away, so the browser can save it. */

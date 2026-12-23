@@ -79,6 +79,7 @@ button:disabled {
 .bubble {
   margin: 0;
   max-width: 85%;
+  box-sizing: border-box;
   align-self: flex-start;
   border-width: 1px;
   border-style: solid;
@@ -106,12 +107,64 @@ button:disabled {
 .composer {
   position: sticky;
   bottom: 0;
-  display: flex;
-  gap: 0.5rem;
   padding: 0.75rem 0;
 }
 
-.composer input {
+.row,
+.preview {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.preview {
+  margin-bottom: 0.5rem;
+}
+
+.message {
   flex: 1;
   min-width: 0;
+}
+
+.thumb {
+  display: block;
+  max-width: 8rem;
+  max-height: 8rem;
+  border-radius: 0.5rem;
+}
+
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  align-items: start;
+}
+
+figure {
+  margin: 0.5rem 0;
+}
+
+/* A file picker styled as a button. */
+.file-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.file-button:focus-within {
+  outline: 2px solid;
+}
+
+/* Hidden from view but still reachable by keyboard. */
+.hidden-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
 }

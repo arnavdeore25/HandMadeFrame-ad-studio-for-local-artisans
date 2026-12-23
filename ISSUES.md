@@ -32,3 +32,15 @@
 | The browser tab icon returns 404 | No icon file yet | Open, for Phase 6. |
 | Hindi, Kannada and Marathi wording is unchecked | Drafted by Claude, not reviewed by a speaker | Open. Files are in `locales/`. |
 | No per-IP rate limit yet | Planned for Phase 5 | Open. Do not put the app on a public link before then. |
+
+## Phase 3: photos and editing
+
+| What happened | Cause | Fix or status |
+|---|---|---|
+| Real upload and photo editing have not succeeded | fal replied: User is locked, exhausted balance | **Open.** Tested in practice mode only. Add credit and test again. This also confirms the cause of the Phase 1 lock. |
+| The locked account showed "could not sign in" for uploads | Upload errors give the reason in the reply body, not the message | Fixed and re-checked in real mode. |
+| Downloading a real result is untested | No real result yet. The browser can only save a file from another site if that site allows it | Open. If blocked, the file opens in a new tab instead. |
+| A pasted link's size is not checked | Checking would mean our server fetching any address a visitor pastes | Accepted for Version 1. |
+| Upload checks trust the file type the browser reports | File contents are not inspected | Accepted for Version 1. Size is limited on the server. |
+| Links without a file ending are refused | The type is read from the ending | Accepted, per the plan (direct links only). |
+| An example can be sent before a photo is added | Examples only fill the message box | Open. The agent should ask for the photo; check this with the real agent. |
