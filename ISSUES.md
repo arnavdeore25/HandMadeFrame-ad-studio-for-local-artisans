@@ -14,7 +14,8 @@
 
 | What happened | Cause | Fix or status |
 |---|---|---|
-| No real agent call has been made | No API key or credit yet | **Open.** Skill creation, the replies, the 4-language test and the image edit are all untested. |
+| With a real key, fal returned `403: Account is locked` for skill setup and a plain request | Most likely the zero credit balance: fal's Model APIs FAQ says a low balance locks the account | **Open.** Add credit and retry. If it stays locked, contact fal support. The script now says to check billing instead of the key. |
+| No agent reply has been received yet | The account is locked | **Open.** Skill creation, the replies, the 4-language test and the image edit are all untested. |
 | The language test could not run before the UI | Same as above | **Open.** PROJECT.md wants this report before the UI. Run it as soon as a key exists. |
 | A rejected key printed a long stack trace and then crashed Node on Windows | The scripts did not catch errors | Fixed in `scripts/report-errors.ts`. Checked with a fake key. |
 | The first build edited `tsconfig.json` | Next.js adds its own required settings | Kept the change. |
