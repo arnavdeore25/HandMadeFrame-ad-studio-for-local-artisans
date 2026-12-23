@@ -20,3 +20,15 @@
 | A rejected key printed a long stack trace and then crashed Node on Windows | The scripts did not catch errors | Fixed in `scripts/report-errors.ts`. Checked with a fake key. |
 | The first build edited `tsconfig.json` | Next.js adds its own required settings | Kept the change. |
 | npm warned that the `esbuild` install script is not yet approved | npm's install-script approval check | No action: the scripts that use it (through `tsx`) run. |
+
+## Phase 2: chat and first image
+
+| What happened | Cause | Fix or status |
+|---|---|---|
+| The real reply and image path has not been run successfully | The fal account is locked | **Open.** Only practice mode showed a reply and picture. In real mode, the locked-account message appeared correctly. Test again after adding credit. |
+| The chat did not scroll to new messages | No scrolling code | Fixed. Checked in the browser at phone width. |
+| If the agent asks a question, it cannot be answered directly | Question cards are Phase 4 | Temporary: the question shows as text and the user sends the request again with the detail. |
+| A refresh keeps only the unfinished message, not earlier ones | History is Phase 5 | Open, planned. |
+| The browser tab icon returns 404 | No icon file yet | Open, for Phase 6. |
+| Hindi, Kannada and Marathi wording is unchecked | Drafted by Claude, not reviewed by a speaker | Open. Files are in `locales/`. |
+| No per-IP rate limit yet | Planned for Phase 5 | Open. Do not put the app on a public link before then. |

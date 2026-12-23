@@ -1,8 +1,9 @@
-// Placeholder until the chat screen is built in Phase 2.
+import { Chat } from "@/components/Chat";
+import { isPracticeMode } from "@/lib/agent";
+
+// Read PRACTICE_MODE when the page is requested, not when the app is built.
+export const dynamic = "force-dynamic";
+
 export default function Home() {
-  return (
-    <main className="page">
-      <h1>Artisan Ad Studio</h1>
-    </main>
-  );
+  return <Chat practice={isPracticeMode()} />;
 }
