@@ -1,0 +1,13 @@
+# dependencies and build output
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# secrets: never commit
+.env*
+!.env.example
+
+# local working notes
+CLAUDE.md
+PROJECT.md
