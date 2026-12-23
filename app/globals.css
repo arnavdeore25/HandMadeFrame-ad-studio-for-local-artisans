@@ -18,8 +18,7 @@ h1 {
 }
 
 button,
-input,
-select {
+input {
   font: inherit;
   min-height: 2.75rem; /* large enough to tap */
   border-width: 1px;

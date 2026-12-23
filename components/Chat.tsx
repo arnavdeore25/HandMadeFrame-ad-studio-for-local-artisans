@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { isLanguage, LANGUAGES, STRINGS, type Language } from "@/lib/i18n";
+import { isLanguage, STRINGS, type Language } from "@/lib/i18n";
 import { LanguagePicker } from "./LanguagePicker";
 import { Message } from "./Message";
 import { useChat } from "./useChat";
@@ -9,6 +9,7 @@ export function Chat({ practice }: { practice: boolean }) {
   // undefined: not read yet. null: nothing chosen.
   const [language, setLanguage] = useState<Language | null>();
   const [text, setText] = useState("");
+  const [picking, setPicking] = useState(false); // language page reopened
   const { turns, busy, send, retry } = useChat();
 
   const end = useRef<HTMLDivElement>(null);
@@ -16,7 +17,7 @@ export function Chat({ practice }: { practice: boolean }) {
   // Keep the newest message in view while it arrives.
   useEffect(() => {
     if (turns.length) end.current?.scrollIntoView({ block: "end" });
-  }, [turns]);
+  }, [turns, picking]);
 
   useEffect(() => {
     const saved = localStorage.getItem("language");
@@ -30,10 +31,11 @@ export function Chat({ practice }: { practice: boolean }) {
   function chooseLanguage(next: Language) {
     localStorage.setItem("language", next);
     setLanguage(next);
+    setPicking(false);
   }
 
   if (language === undefined) return null;
-  if (language === null) return <LanguagePicker onPick={chooseLanguage} />;
+  if (language === null || picking) return <LanguagePicker onPick={chooseLanguage} />;
   const t = STRINGS[language];
 
   function submit(event: FormEvent) {
@@ -47,18 +49,13 @@ export function Chat({ practice }: { practice: boolean }) {
     <main className="page chat">
       <header className="top">
         <h1>{t.appName}</h1>
-        <select
+        <button
           className="border-stone-300 bg-white"
-          aria-label={t.languageLabel}
-          value={language}
-          onChange={(event) => chooseLanguage(event.target.value as Language)}
+          aria-label={`${t.languageLabel}: ${t.languageName}`}
+          onClick={() => setPicking(true)}
         >
-          {LANGUAGES.map((code) => (
-            <option key={code} value={code}>
-              {STRINGS[code].languageName}
-            </option>
-          ))}
-        </select>
+          {t.languageName}
+        </button>
       </header>
 
       {practice && <p className="banner bg-sky-100 text-sky-900">{t.practiceBanner}</p>}
