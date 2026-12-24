@@ -5,11 +5,13 @@ import type { Attachment, TaskRequest } from "@/lib/types";
 const ID = /^[\w-]{1,100}$/;
 
 function parseAttachment(value: unknown): Attachment | null {
-  const { kind, url } = (value ?? {}) as Record<string, unknown>;
+  const { kind, url, artifactId } = (value ?? {}) as Record<string, unknown>;
   if ((kind !== "image" && kind !== "video") || typeof url !== "string") return null;
-  // Practice uploads are data addresses. Everything else must be a secure web address.
-  const allowed = url.startsWith("data:") ? isPracticeMode() : url.startsWith("https://");
-  return allowed ? { kind, url } : null;
+  if (artifactId !== undefined && (typeof artifactId !== "string" || artifactId.length > 200)) return null;
+  // Practice files are local. Everything else must be a secure web address.
+  const local = url.startsWith("data:") || url.startsWith("/practice.");
+  const allowed = local ? isPracticeMode() : url.startsWith("https://");
+  return allowed ? { kind, url, artifactId } : null;
 }
 
 function parse(body: unknown): TaskRequest | null {
