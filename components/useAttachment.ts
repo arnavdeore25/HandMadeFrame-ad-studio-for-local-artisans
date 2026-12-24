@@ -31,7 +31,11 @@ export function useAttachment() {
     try {
       const form = new FormData();
       form.set("file", kind === "image" ? await shrinkPhoto(file) : file);
-      result = await (await fetch("/api/upload", { method: "POST", body: form })).json();
+      result = await (await fetch("/api/upload", {
+        method: "POST",
+        body: form,
+        signal: AbortSignal.timeout(120_000),
+      })).json();
     } catch {
       result = { error: "uploadFailed" };
     }

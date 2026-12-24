@@ -55,3 +55,15 @@
 | The wording inside a real approval may not be in the chosen language | fal writes that text | Open. A translated question is shown above it. |
 | A new message while the agent waits for an answer is not documented | fal does not say what happens | The message box cannot send until the question is answered or stopped. |
 | Stop was close to the answer button and the typing hint was cut off | Narrow question card | Fixed with spacing and a fixed card width. |
+
+## Phase 5: history and failures
+
+| What happened | Cause | Fix or status |
+|---|---|---|
+| Recovery, timeouts and repeat-safe retries are untested with fal | The account is locked | **Open.** Tested with the practice agent and simulated network failures. Confirm on a real task that a retry is not charged twice. |
+| The rate limit is weak | It is kept in memory: it resets on restart, and each server instance counts alone | Accepted for Version 1. The credit balance is the only hard limit. |
+| The visitor's address can be faked on some hosts | It is read from the `x-forwarded-for` header | Open. Check this on the chosen host during deployment. |
+| All visitors share one fal account | No login in Version 1 | Accepted. Set `APP_ACCESS_CODE` on a public link. |
+| Chats stay in one browser, up to 30 | History is stored in localStorage | Accepted for Version 1. |
+| Only one task can run at a time, so chats cannot be switched during one | Keeps a second paid task from starting | Accepted. Stop or finish the task first. |
+| A new picture's buttons can sit under the message box until scrolled | The page scrolls to the picture, not to its buttons | Open, for Phase 6. |

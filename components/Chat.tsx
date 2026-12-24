@@ -1,27 +1,30 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { isLanguage, STRINGS, type Language } from "@/lib/i18n";
+import { AccessGate } from "./AccessGate";
 import { AddFile } from "./AddFile";
 import { Composer } from "./Composer";
+import { HistoryPage } from "./HistoryPage";
 import { LanguagePicker } from "./LanguagePicker";
 import { Message } from "./Message";
 import { useAttachment } from "./useAttachment";
 import { useChat } from "./useChat";
 
-export function Chat({ practice }: { practice: boolean }) {
+export function Chat({ practice, locked }: { practice: boolean; locked: boolean }) {
   // undefined: not read yet. null: nothing chosen.
   const [language, setLanguage] = useState<Language | null>();
   const [text, setText] = useState("");
   const [picking, setPicking] = useState(false); // language page reopened
-  const { turns, busy, send, answer, stop, retry } = useChat();
+  const { chats, currentId, turns, busy, send, answer, stop, retry, openChat } = useChat();
   const files = useAttachment();
+  const [browsing, setBrowsing] = useState(false); // history page open
 
   const end = useRef<HTMLDivElement>(null);
 
   // Keep the newest message in view while it arrives.
   useEffect(() => {
     if (turns.length) end.current?.scrollIntoView({ block: "end" });
-  }, [turns, picking]);
+  }, [turns, picking, browsing]);
 
   useEffect(() => {
     const saved = localStorage.getItem("language");
@@ -41,6 +44,28 @@ export function Chat({ practice }: { practice: boolean }) {
   if (language === undefined) return null;
   if (language === null || picking) return <LanguagePicker onPick={chooseLanguage} />;
   const t = STRINGS[language];
+  if (locked) return <AccessGate t={t} />;
+
+  /** Switching chats also drops the half-written message. */
+  function open(id: string | null) {
+    openChat(id);
+    setText("");
+    files.clear();
+    setBrowsing(false);
+  }
+
+  if (browsing) {
+    return (
+      <HistoryPage
+        t={t}
+        language={language}
+        chats={chats}
+        busy={busy}
+        onOpen={open}
+        onBack={() => setBrowsing(false)}
+      />
+    );
+  }
 
   function submit() {
     if (busy || files.uploading || !text.trim() || !language) return;
@@ -53,13 +78,25 @@ export function Chat({ practice }: { practice: boolean }) {
     <main className="page chat">
       <header className="top">
         <h1>{t.appName}</h1>
-        <button
-          className="border-stone-300 bg-white"
-          aria-label={`${t.languageLabel}: ${t.languageName}`}
-          onClick={() => setPicking(true)}
-        >
-          {t.languageName}
-        </button>
+        <nav className="actions">
+          <button
+            className="border-stone-300 bg-white disabled:text-stone-400"
+            disabled={busy || !currentId}
+            onClick={() => open(null)}
+          >
+            {t.newChat}
+          </button>
+          <button className="border-stone-300 bg-white" onClick={() => setBrowsing(true)}>
+            {t.history}
+          </button>
+          <button
+            className="border-stone-300 bg-white"
+            aria-label={`${t.languageLabel}: ${t.languageName}`}
+            onClick={() => setPicking(true)}
+          >
+            {t.languageName}
+          </button>
+        </nav>
       </header>
 
       {practice && <p className="banner bg-sky-100 text-sky-900">{t.practiceBanner}</p>}
@@ -88,7 +125,7 @@ export function Chat({ practice }: { practice: boolean }) {
         )}
         {turns.map((turn, index) => (
           <Message
-            key={index}
+            key={turn.request.key}
             turn={turn}
             t={t}
             busy={busy}

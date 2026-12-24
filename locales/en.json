@@ -28,7 +28,8 @@
     "fileType": "This kind of file cannot be used. Choose a JPG, PNG or WEBP photo, or an MP4, MOV or WEBM video.",
     "fileTooBig": "This file is too big. Photos can be up to 20 MB and videos up to 4 MB.",
     "link": "That link could not be used. It must go straight to a picture or video and start with https.",
-    "uploadFailed": "Your file could not be added. Please try again."
+    "uploadFailed": "Your file could not be added. Please try again.",
+    "accessCode": "Please reload the page and enter the access code."
   },
   "addPhoto": "Add a photo of your work",
   "addPhotoShort": "Photo",
@@ -58,5 +59,14 @@
   ],
   "practiceApproval": "Make a short video from your picture.",
   "practiceNoVideo": "Okay, I will not make a video.",
-  "practiceVideoReply": "Here is a sample video. The view moves gently so your item stays the focus."
+  "practiceVideoReply": "Here is a sample video. The view moves gently so your item stays the focus.",
+  "newChat": "New",
+  "history": "History",
+  "back": "Back",
+  "noChats": "No past chats yet.",
+  "finishFirst": "Finish or stop the current task before opening another chat.",
+  "takingLong": "This is taking longer than usual. You can wait, or press Stop.",
+  "accessPrompt": "Enter the access code you were given",
+  "accessEnter": "Continue",
+  "accessWrong": "That code is not right. Please check it."
 }

@@ -23,7 +23,7 @@ export function ProgressCard({ t, progress, onStop }: Props) {
       </p>
       {/* Without a count from fal, the bar just shows that work is going on. */}
       <progress value={progress?.done} max={progress?.total} />
-      <p className="text-stone-600">{t.slow}</p>
+      <p className="text-stone-600">{seconds < 300 ? t.slow : t.takingLong}</p>
       {onStop && (
         <button className="border-stone-300 bg-white" onClick={onStop}>
           {t.stop}
