@@ -1,11 +1,13 @@
 import { isPracticeMode, toErrorCode } from "@/lib/agent";
 import { getFalClient } from "@/lib/fal";
 import { kindOf, MAX_UPLOAD_BYTES } from "@/lib/media";
+import { isRateLimited } from "@/lib/rateLimit";
 
 const reject = (error: string, status: number) => Response.json({ error }, { status });
 
 /** Stores an attached photo or video on fal and returns its address. */
 export async function POST(request: Request) {
+  if (isRateLimited(request, "upload", 20)) return reject("busy", 429);
   // Refuse oversized requests before reading them (the extra covers form wrapping).
   if (Number(request.headers.get("content-length")) > MAX_UPLOAD_BYTES + 10_000) {
     return reject("fileTooBig", 413);

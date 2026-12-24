@@ -27,7 +27,7 @@ export async function createTask(task: TaskRequest) {
       conversation: conversationId,
       fal: { skills: [SKILL_NAME], on_ambiguity: "ask" },
     },
-    { idempotencyKey: key },
+    { idempotencyKey: key, timeoutMs: 45_000 },
   );
   return response.id;
 }
@@ -37,7 +37,7 @@ export async function answerTask(id: string, { key, inputRequestId, answer }: An
   await getFalClient().agent.responses.answer(
     id,
     { input_request_id: inputRequestId, answer },
-    { idempotencyKey: key },
+    { idempotencyKey: key, timeoutMs: 45_000 },
   );
 }
 

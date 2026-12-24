@@ -1,5 +1,6 @@
 import { createTask, isPracticeMode, toErrorCode } from "@/lib/agent";
 import { isLanguage } from "@/lib/i18n";
+import { isRateLimited } from "@/lib/rateLimit";
 import type { Attachment, TaskRequest } from "@/lib/types";
 
 const ID = /^[\w-]{1,100}$/;
@@ -28,6 +29,7 @@ function parse(body: unknown): TaskRequest | null {
 
 /** Starts a task and returns its id straight away, so the browser can save it. */
 export async function POST(request: Request) {
+  if (isRateLimited(request, "create", 20)) return Response.json({ error: "busy" }, { status: 429 });
   const task = parse(await request.json().catch(() => null));
   if (!task) return Response.json({ error: "badRequest" }, { status: 400 });
   try {

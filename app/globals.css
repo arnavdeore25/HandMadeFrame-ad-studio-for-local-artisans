@@ -55,6 +55,7 @@ button:disabled {
 
 .top {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 0.5rem;
@@ -217,4 +218,15 @@ video.result {
 
 .bubble > button {
   margin-top: 0.75rem;
+}
+
+.top h1 {
+  margin-bottom: 0;
+}
+
+.history-item {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  overflow-wrap: anywhere;
 }

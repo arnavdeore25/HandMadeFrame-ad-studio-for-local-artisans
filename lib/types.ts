@@ -53,4 +53,5 @@ export type ErrorCode =
   | "fileType"
   | "fileTooBig"
   | "link"
-  | "uploadFailed";
+  | "uploadFailed"
+  | "accessCode";
