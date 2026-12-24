@@ -29,7 +29,7 @@
 | The chat did not scroll to new messages | No scrolling code | Fixed. Checked in the browser at phone width. |
 | If the agent asks a question, it cannot be answered directly | Question cards are Phase 4 | Temporary: the question shows as text and the user sends the request again with the detail. |
 | A refresh keeps only the unfinished message, not earlier ones | History is Phase 5 | Open, planned. |
-| The browser tab icon returns 404 | No icon file yet | Open, for Phase 6. |
+| The browser tab icon returns 404 | No icon file yet | Fixed in Phase 6 (`app/icon.svg`). |
 | Hindi, Kannada and Marathi wording is unchecked | Drafted by Claude, not reviewed by a speaker | Open. Files are in `locales/`. |
 | No per-IP rate limit yet | Planned for Phase 5 | Open. Do not put the app on a public link before then. |
 
@@ -66,4 +66,13 @@
 | All visitors share one fal account | No login in Version 1 | Accepted. Set `APP_ACCESS_CODE` on a public link. |
 | Chats stay in one browser, up to 30 | History is stored in localStorage | Accepted for Version 1. |
 | Only one task can run at a time, so chats cannot be switched during one | Keeps a second paid task from starting | Accepted. Stop or finish the task first. |
-| A new picture's buttons can sit under the message box until scrolled | The page scrolls to the picture, not to its buttons | Open, for Phase 6. |
+| A new picture's buttons can sit under the message box until scrolled | The page scrolls to the picture, not to its buttons | Fixed in Phase 6. |
+
+## Phase 6: finish
+
+| What happened | Cause | Fix or status |
+|---|---|---|
+| A new picture's buttons were still partly hidden after the first fix | The text box was taller than the buttons, making the bottom bar thicker | Fixed. Checked at 320, 390 and 1280 px wide. |
+| The app is not deployed | Deployment needs the owner's accounts and approval | Open. Steps are in README.md. |
+| The demo script has not been rehearsed with the real agent | The account is locked | Open. |
+| `AGENTS.md` appeared and was committed | `next dev` generates it | Harmless. Kept. It can be deleted, but `next dev` will write it again. |
