@@ -41,7 +41,15 @@ export function Chat({ practice, locked }: { practice: boolean; locked: boolean 
     setPicking(false);
   }
 
-  if (language === undefined) return null;
+  if (language === undefined) {
+    // Shown for a moment while the saved language is read.
+    return (
+      <main className="page picker" aria-busy="true">
+        <h1>{STRINGS.en.appName}</h1>
+        <progress />
+      </main>
+    );
+  }
   if (language === null || picking) return <LanguagePicker onPick={chooseLanguage} />;
   const t = STRINGS[language];
   if (locked) return <AccessGate t={t} />;

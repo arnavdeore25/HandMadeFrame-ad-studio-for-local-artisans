@@ -20,8 +20,9 @@ interface Props {
   };
 }
 
-// The page grows when a picture arrives, so scroll to it again.
-const reveal = (element: HTMLElement) => element.scrollIntoView({ block: "nearest" });
+// The page grows when a picture arrives, so scroll to it and its buttons.
+const reveal = (element: HTMLElement) =>
+  element.closest("figure")?.scrollIntoView({ block: "nearest" });
 
 export function Message({ turn, t, busy, onVideo, latest }: Props) {
   const { request, reply, error, original } = turn;

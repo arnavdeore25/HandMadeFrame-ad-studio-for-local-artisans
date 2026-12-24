@@ -1,5 +1,8 @@
 import { streamTask, toErrorCode } from "@/lib/agent";
 
+// The longest Vercel's free plan allows. The browser reconnects if a task takes longer.
+export const maxDuration = 300;
+
 /** Sends live updates for one task to the browser (server-sent events). */
 export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
