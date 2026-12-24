@@ -10,10 +10,11 @@ interface Props {
   setText: (text: string) => void;
   files: ReturnType<typeof useAttachment>;
   busy: boolean;
+  waiting: boolean; // the agent has asked something
   onSubmit: () => void;
 }
 
-export function Composer({ t, text, setText, files, busy, onSubmit }: Props) {
+export function Composer({ t, text, setText, files, busy, waiting, onSubmit }: Props) {
   const { attachment, uploading, error } = files;
 
   function submit(event: FormEvent) {
@@ -44,7 +45,7 @@ export function Composer({ t, text, setText, files, busy, onSubmit }: Props) {
           className="message border-stone-300 bg-white"
           value={text}
           maxLength={2000}
-          placeholder={t.inputPlaceholder}
+          placeholder={waiting ? t.answerAbove : t.inputPlaceholder}
           aria-label={t.inputPlaceholder}
           onChange={(event) => setText(event.target.value)}
           onPaste={(event) => {

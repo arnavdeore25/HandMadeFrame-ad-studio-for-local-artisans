@@ -44,3 +44,14 @@
 | Upload checks trust the file type the browser reports | File contents are not inspected | Accepted for Version 1. Size is limited on the server. |
 | Links without a file ending are refused | The type is read from the ending | Accepted, per the plan (direct links only). |
 | An example can be sent before a photo is added | Examples only fill the message box | Open. The agent should ask for the photo; check this with the real agent. |
+
+## Phase 4: questions and video
+
+| What happened | Cause | Fix or status |
+|---|---|---|
+| It is unclear how a real video cost approval reaches the app | fal documents approvals in `pending_inputs` (handled) and also a separate `runs` method for generation costs, without saying which one video uses | **Open, check first once there is credit.** If a video hangs with no question shown, the app needs the `runs` method too. |
+| Questions, approvals, progress and Stop are untested with fal | The account is locked | **Open.** Tested with the practice agent, which only imitates the documented shapes. |
+| fal may not report progress counts | The field is optional | The card shows elapsed time, and a moving bar when there is no count. |
+| The wording inside a real approval may not be in the chosen language | fal writes that text | Open. A translated question is shown above it. |
+| A new message while the agent waits for an answer is not documented | fal does not say what happens | The message box cannot send until the question is answered or stopped. |
+| Stop was close to the answer button and the typing hint was cut off | Narrow question card | Fixed with spacing and a fixed card width. |

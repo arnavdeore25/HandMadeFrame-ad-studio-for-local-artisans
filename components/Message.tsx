@@ -1,20 +1,31 @@
+import type { AgentAnswer } from "@fal-ai/client"; // types only
 import { download } from "@/lib/browserFiles";
 import type { Strings } from "@/lib/i18n";
+import type { Result } from "@/lib/types";
 import { Media } from "./Media";
+import { ProgressCard } from "./ProgressCard";
+import { QuestionCard } from "./QuestionCard";
 import type { Turn } from "./useChat";
 
 interface Props {
   turn: Turn;
   t: Strings;
-  onRetry?: () => void; // only the latest message can be retried
+  busy: boolean;
+  onVideo: (result: Result) => void;
+  // Only the latest message can be answered, stopped or retried.
+  latest?: {
+    answer: (inputRequestId: string, answer: AgentAnswer) => void;
+    stop: () => void;
+    retry: () => void;
+  };
 }
 
 // The page grows when a picture arrives, so scroll to it again.
 const reveal = (element: HTMLElement) => element.scrollIntoView({ block: "nearest" });
 
-export function Message({ turn, t, onRetry }: Props) {
+export function Message({ turn, t, busy, onVideo, latest }: Props) {
   const { request, reply, error, original } = turn;
-  const problem = error ?? (reply?.state === "failed" ? "failed" : undefined);
+  const problem = error ?? (reply?.state === "failed" || reply?.state === "stuck" ? "failed" : undefined);
   const working = !problem && (!reply || reply.state === "working");
 
   return (
@@ -25,36 +36,74 @@ export function Message({ turn, t, onRetry }: Props) {
       </div>
       <div className="bubble border-stone-200 bg-white">
         {reply?.text && <p className="reply">{reply.text}</p>}
-        {reply?.questions.map((question) => <p key={question}>{question}</p>)}
-        {reply?.state === "waiting" && <p className="text-stone-500">{t.answerHint}</p>}
+        {reply?.state === "waiting" && reply.input && latest && !problem && (
+          <QuestionCard key={reply.input.id} input={reply.input} t={t} onAnswer={latest.answer} />
+        )}
+        {reply?.state === "stopped" && <p className="text-stone-600">{t.stopped}</p>}
 
-        {reply?.images.map((url) => (
-          // The original sits beside each result, to check the item is unchanged.
-          <div key={url} className={original ? "compare" : undefined}>
-            {original && (
+        {reply?.results.map((result) => {
+          const compare = result.kind === "image" && original;
+          return (
+            // The original sits beside each new picture, to check the item is unchanged.
+            <div key={result.id} className={compare ? "compare" : undefined}>
+              {compare && (
+                <figure>
+                  <Media kind="image" url={original} alt={t.yourPhoto} />
+                  <figcaption className="text-stone-500">{t.yourPhoto}</figcaption>
+                </figure>
+              )}
               <figure>
-                <Media kind="image" url={original} alt={t.yourPhoto} />
-                <figcaption className="text-stone-500">{t.yourPhoto}</figcaption>
+                <Media
+                  kind={result.kind}
+                  url={result.url}
+                  alt={result.kind === "video" ? t.resultVideo : t.resultImage}
+                  onLoad={reveal}
+                />
+                <figcaption className="text-stone-500">
+                  {result.kind === "video" ? t.resultVideo : t.resultImage}
+                </figcaption>
+                <div className="actions">
+                  <button className="border-stone-300 bg-white" onClick={() => void download(result.url)}>
+                    {t.download}
+                  </button>
+                  {result.kind === "image" && (
+                    <button
+                      className="border-amber-700 bg-white text-amber-800 disabled:text-stone-400"
+                      disabled={busy}
+                      onClick={() => onVideo(result)}
+                    >
+                      {t.makeVideo}
+                    </button>
+                  )}
+                </div>
               </figure>
-            )}
-            <figure>
-              <Media kind="image" url={url} alt={t.resultImage} onLoad={reveal} />
-              <figcaption className="text-stone-500">{t.resultImage}</figcaption>
-              <button className="border-stone-300 bg-white" onClick={() => void download(url)}>
-                {t.download}
-              </button>
-            </figure>
-          </div>
-        ))}
+            </div>
+          );
+        })}
 
-        {working && <p className="text-stone-500" role="status">{t.working}</p>}
+        {working && (
+          <ProgressCard t={t} progress={reply?.progress} onStop={turn.taskId ? latest?.stop : undefined} />
+        )}
+        {/* A question can also be abandoned. */}
+        {reply?.state === "waiting" && !problem && latest && (
+          <button className="border-stone-300 bg-white" onClick={latest.stop}>
+            {t.stop}
+          </button>
+        )}
         {problem && (
           <div role="alert">
             <p className="text-red-700">{t.errors[problem]}</p>
-            {onRetry && (
-              <button className="choice border-stone-300 bg-white" onClick={onRetry}>
-                {t.retry}
-              </button>
+            {latest && (
+              <div className="actions">
+                <button className="border-stone-300 bg-white" onClick={latest.retry}>
+                  {t.retry}
+                </button>
+                {busy && (
+                  <button className="border-stone-300 bg-white" onClick={latest.stop}>
+                    {t.stop}
+                  </button>
+                )}
+              </div>
             )}
           </div>
         )}

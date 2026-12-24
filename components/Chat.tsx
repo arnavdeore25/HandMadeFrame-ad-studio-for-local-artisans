@@ -13,7 +13,7 @@ export function Chat({ practice }: { practice: boolean }) {
   const [language, setLanguage] = useState<Language | null>();
   const [text, setText] = useState("");
   const [picking, setPicking] = useState(false); // language page reopened
-  const { turns, busy, send, retry } = useChat();
+  const { turns, busy, send, answer, stop, retry } = useChat();
   const files = useAttachment();
 
   const end = useRef<HTMLDivElement>(null);
@@ -91,7 +91,16 @@ export function Chat({ practice }: { practice: boolean }) {
             key={index}
             turn={turn}
             t={t}
-            onRetry={index === turns.length - 1 ? retry : undefined}
+            busy={busy}
+            latest={index === turns.length - 1 ? { answer, stop, retry } : undefined}
+            onVideo={(result) =>
+              send(
+                t.videoRequest,
+                language,
+                { kind: "image", url: result.url, artifactId: result.id },
+                turn.reply?.conversationId,
+              )
+            }
           />
         ))}
       </section>
@@ -102,6 +111,7 @@ export function Chat({ practice }: { practice: boolean }) {
         setText={setText}
         files={files}
         busy={busy}
+        waiting={turns.at(-1)?.reply?.state === "waiting"}
         onSubmit={submit}
       />
       <div ref={end} />

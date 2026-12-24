@@ -15,7 +15,6 @@
   "working": "Working on it…",
   "retry": "Try again",
   "resultImage": "Your new picture",
-  "answerHint": "To answer, send your request again with this detail added.",
   "practiceBanner": "Practice mode: replies and pictures are samples. Nothing is really created.",
   "practiceReply": "Here is a sample picture. I chose soft warm light so your work stands out clearly.",
   "errors": {
@@ -38,5 +37,26 @@
   "remove": "Remove",
   "yourFile": "Your file",
   "yourPhoto": "Your photo",
-  "download": "Download"
+  "download": "Download",
+  "slow": "A video can take a few minutes.",
+  "stop": "Stop",
+  "stopped": "Stopped. Work already done may still be charged.",
+  "confirmTitle": "Shall I go ahead? This may use credit.",
+  "yes": "Yes, make it",
+  "no": "No, not now",
+  "ownWords": "Or say it in your own words",
+  "sendAnswer": "Send answer",
+  "answerAbove": "Answer above to continue",
+  "makeVideo": "Make it a video",
+  "videoRequest": "Make a short video from this picture. Keep my item exactly as it is.",
+  "resultVideo": "Your video",
+  "practiceQuestion": "Where will you post this?",
+  "practiceOptions": [
+    "WhatsApp",
+    "Instagram",
+    "Online shop"
+  ],
+  "practiceApproval": "Make a short video from your picture.",
+  "practiceNoVideo": "Okay, I will not make a video.",
+  "practiceVideoReply": "Here is a sample video. The view moves gently so your item stays the focus."
 }

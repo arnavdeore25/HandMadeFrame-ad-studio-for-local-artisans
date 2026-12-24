@@ -144,6 +144,47 @@ figure {
   margin: 0.5rem 0;
 }
 
+video.result {
+  width: 100%;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.question,
+.question fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.question fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.question legend {
+  margin-bottom: 0.5rem;
+}
+
+.question small {
+  display: block;
+}
+
+.progress {
+  border-radius: 0.5rem;
+  padding: 0 0.75rem 0.75rem;
+  overflow: hidden;
+}
+
+.progress progress {
+  width: 100%;
+}
+
 /* A file picker styled as a button. */
 .file-button {
   display: flex;
@@ -167,4 +208,13 @@ figure {
   width: 1px;
   height: 1px;
   opacity: 0;
+}
+
+.question {
+  width: 18rem;
+  max-width: 100%;
+}
+
+.bubble > button {
+  margin-top: 0.75rem;
 }
