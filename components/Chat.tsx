@@ -52,7 +52,7 @@ export function Chat({ practice, locked }: { practice: boolean; locked: boolean 
   }
   if (language === null || picking) return <LanguagePicker onPick={chooseLanguage} />;
   const t = STRINGS[language];
-  if (locked) return <LoginGate t={t} />;
+  if (locked) return <LoginGate t={t} onLanguage={() => setPicking(true)} />;
 
   /** Switching chats also drops the half-written message. */
   function open(id: string | null) {

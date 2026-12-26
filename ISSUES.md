@@ -103,3 +103,4 @@
 | The reply said the picture was "above" | The agent cannot see the screen | Instruction added. Not yet checked with a new real reply. |
 | The issued key ran out of credit | fal replied: exhausted balance, minutes after a successful run. This project's two images cost about $0.09 by fal's figures | **Open.** Ask GoStudio for a top-up. |
 | The updated instructions were not saved to fal | The account is locked | **Open.** Run `npm run setup-skill` once credit is back. |
+| The sign-in screen had no way to change the language (found on the live site) | The language button was only in the chat header | Added the button to the sign-in screen. |

@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import type { Strings } from "@/lib/i18n";
 
 /** Shown on a shared link until the visitor signs in. */
-export function LoginGate({ t }: { t: Strings }) {
+export function LoginGate({ t, onLanguage }: { t: Strings; onLanguage: () => void }) {
   const [id, setId] = useState("");
   const [password, setPassword] = useState("");
   const [problem, setProblem] = useState<"loginWrong" | "busy" | "connection">();
@@ -25,6 +25,14 @@ export function LoginGate({ t }: { t: Strings }) {
   return (
     <main className="page picker">
       <h1>{t.appName}</h1>
+      <button
+        type="button"
+        className="border-stone-300 bg-white"
+        aria-label={`${t.languageLabel}: ${t.languageName}`}
+        onClick={onLanguage}
+      >
+        {t.languageName}
+      </button>
       <p>{t.loginPrompt}</p>
       <form className="picker" onSubmit={submit}>
         <label htmlFor="login-id">{t.loginId}</label>
