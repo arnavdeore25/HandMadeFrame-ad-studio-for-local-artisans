@@ -24,7 +24,7 @@ A chat app that helps local artisans turn a phone photo of their work into a wel
 7. **Audio:** videos with sound.
 
 ## Status
-**The app has not yet had a successful run against fal.** The account used to build it has no credit, so every real request is refused. The screens were tested with a built-in fake agent ("practice mode"). Expect some fixes on first real use. Open items are in [ISSUES.md](ISSUES.md).
+**On the real fal Agent, a text request and one photo edit have run from the command line.** The app itself, questions, recovery and the four languages are still untested there. The screens were tested with a built-in fake agent ("practice mode"). Open items are in [ISSUES.md](ISSUES.md).
 
 ## Setup
 You need Node.js 22.22 or later.

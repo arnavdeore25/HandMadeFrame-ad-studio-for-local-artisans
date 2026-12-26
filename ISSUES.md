@@ -85,3 +85,8 @@
 | The image editing model cannot be pinned in code | The SDK's task list has no image editing task | **Open.** Set by instructions only, which the agent may not follow. Check the fal usage page after the first edit. |
 | Pinning the image creation model is untested | No real run yet | **Open.** If requests fail with 403, generation settings are not available to this key: remove the override in `lib/agent.ts`. |
 | It is unknown whether the issued key can use the fal Agent at all | A key limited to certain models may lack agent access | **Open.** Test with one text request first. |
+| First real run with the issued key succeeded | - | The key can use the fal Agent, the skill loaded and a text reply came back. No image was requested. |
+| Skill setup reported "Updated", not "Created" | A skill with the same name was already on this fal account | Open. If the account is shared and this setup was not run before, another person's skill may have been replaced. |
+| First real photo edit succeeded | - | One image from `google/nano-banana-2.1/edit`, the intended model, costing $0.048. Run from the command line, not yet through the app. |
+| The edit was close but not identical to the product | Generative editing redraws the item | **Open.** Shell pattern and carved lines held. The eye changed, the clay looks glossier, and the far legs and underside differ. The side-by-side view matters; do not promise an exact copy. |
+| Downloading real results was untested | - | fal's file host allows browser downloads (checked the response header). Not yet clicked in the app. |
