@@ -25,7 +25,15 @@ export async function createTask(task: TaskRequest) {
         },
       ],
       conversation: conversationId,
-      fal: { skills: [SKILL_NAME], on_ambiguity: "ask" },
+      fal: {
+        skills: [SKILL_NAME],
+        on_ambiguity: "ask",
+        // Credit is limited: new pictures use the cheapest allowed model. fal has no
+        // setting for the editing model, so that rule is in agent-instructions.md.
+        generation_settings_overrides: {
+          groups: { "text-to-image": { model: "fal-ai/flux/schnell" } },
+        },
+      },
     },
     { idempotencyKey: key, timeoutMs: 45_000 },
   );

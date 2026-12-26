@@ -76,3 +76,12 @@
 | The app is not deployed | Deployment needs the owner's accounts and approval | Open. Steps are in README.md. |
 | The demo script has not been rehearsed with the real agent | The account is locked | Open. |
 | `AGENTS.md` appeared and was committed | `next dev` generates it | Harmless. Kept. It can be deleted, but `next dev` will write it again. |
+
+## After Phase 6: GoStudio key rules
+
+| What happened | Cause | Fix or status |
+|---|---|---|
+| The issued key allows six image models and no video, with limited credit | GoStudio's rules | Instructions now name the cheapest choices and forbid video. The per-visitor limit is 10 messages in 10 minutes. |
+| The image editing model cannot be pinned in code | The SDK's task list has no image editing task | **Open.** Set by instructions only, which the agent may not follow. Check the fal usage page after the first edit. |
+| Pinning the image creation model is untested | No real run yet | **Open.** If requests fail with 403, generation settings are not available to this key: remove the override in `lib/agent.ts`. |
+| It is unknown whether the issued key can use the fal Agent at all | A key limited to certain models may lack agent access | **Open.** Test with one text request first. |
