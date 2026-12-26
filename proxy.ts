@@ -1,11 +1,13 @@
-// Runs before every API route. If APP_ACCESS_CODE is set, visitors must enter it first.
+// Runs before every API route. If a login is set, visitors must sign in first.
 import { NextResponse, type NextRequest } from "next/server";
+import { loginRequired, loginToken } from "@/lib/auth";
 
 export function proxy(request: NextRequest) {
-  const code = process.env.APP_ACCESS_CODE;
-  if (!code || request.cookies.get("access")?.value === code) return NextResponse.next();
-  return NextResponse.json({ error: "accessCode" }, { status: 401 });
+  if (!loginRequired() || request.cookies.get("login")?.value === loginToken()) {
+    return NextResponse.next();
+  }
+  return NextResponse.json({ error: "login" }, { status: 401 });
 }
 
-// Everything under /api except the route that checks the code.
-export const config = { matcher: "/api/((?!access).*)" };
+// Everything under /api except the route that signs in.
+export const config = { matcher: "/api/((?!login).*)" };

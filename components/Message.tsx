@@ -1,6 +1,7 @@
 import type { AgentAnswer } from "@fal-ai/client"; // types only
 import { download } from "@/lib/browserFiles";
 import type { Strings } from "@/lib/i18n";
+import { VIDEO_ENABLED } from "@/lib/media";
 import type { Result } from "@/lib/types";
 import { Media } from "./Media";
 import { ProgressCard } from "./ProgressCard";
@@ -67,7 +68,7 @@ export function Message({ turn, t, busy, onVideo, latest }: Props) {
                   <button className="border-stone-300 bg-white" onClick={() => void download(result.url)}>
                     {t.download}
                   </button>
-                  {result.kind === "image" && (
+                  {VIDEO_ENABLED && result.kind === "image" && (
                     <button
                       className="border-amber-700 bg-white text-amber-800 disabled:text-stone-400"
                       disabled={busy}

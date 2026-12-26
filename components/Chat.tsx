@@ -1,11 +1,11 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { isLanguage, STRINGS, type Language } from "@/lib/i18n";
-import { AccessGate } from "./AccessGate";
 import { AddFile } from "./AddFile";
 import { Composer } from "./Composer";
 import { HistoryPage } from "./HistoryPage";
 import { LanguagePicker } from "./LanguagePicker";
+import { LoginGate } from "./LoginGate";
 import { Message } from "./Message";
 import { useAttachment } from "./useAttachment";
 import { useChat } from "./useChat";
@@ -52,7 +52,7 @@ export function Chat({ practice, locked }: { practice: boolean; locked: boolean 
   }
   if (language === null || picking) return <LanguagePicker onPick={chooseLanguage} />;
   const t = STRINGS[language];
-  if (locked) return <AccessGate t={t} />;
+  if (locked) return <LoginGate t={t} />;
 
   /** Switching chats also drops the half-written message. */
   function open(id: string | null) {

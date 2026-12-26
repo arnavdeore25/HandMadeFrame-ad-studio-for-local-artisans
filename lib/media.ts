@@ -1,6 +1,9 @@
 // What may be attached. Used by both the browser and the server.
 import type { Attachment } from "./types";
 
+// Off because the issued fal key has no video models.
+export const VIDEO_ENABLED: boolean = false;
+
 export const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 export const VIDEO_TYPES = ["video/mp4", "video/webm", "video/quicktime"];
 export const ACCEPT = [...IMAGE_TYPES, ...VIDEO_TYPES].join(",");

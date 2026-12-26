@@ -29,7 +29,7 @@
     "fileTooBig": "This file is too big. Photos can be up to 20 MB and videos up to 4 MB.",
     "link": "That link could not be used. It must go straight to a picture or video and start with https.",
     "uploadFailed": "Your file could not be added. Please try again.",
-    "accessCode": "Please reload the page and enter the access code."
+    "login": "Please reload the page and sign in."
   },
   "addPhoto": "Add a photo of your work",
   "addPhotoShort": "Photo",
@@ -39,7 +39,7 @@
   "yourFile": "Your file",
   "yourPhoto": "Your photo",
   "download": "Download",
-  "slow": "A video can take a few minutes.",
+  "slow": "This can take a minute.",
   "stop": "Stop",
   "stopped": "Stopped. Work already done may still be charged.",
   "confirmTitle": "Shall I go ahead? This may use credit.",
@@ -66,7 +66,9 @@
   "noChats": "No past chats yet.",
   "finishFirst": "Finish or stop the current task before opening another chat.",
   "takingLong": "This is taking longer than usual. You can wait, or press Stop.",
-  "accessPrompt": "Enter the access code you were given",
-  "accessEnter": "Continue",
-  "accessWrong": "That code is not right. Please check it."
+  "loginPrompt": "Sign in with the details you were given",
+  "loginId": "Login ID",
+  "password": "Password",
+  "signIn": "Sign in",
+  "loginWrong": "The ID or password is not right. Please check them."
 }
