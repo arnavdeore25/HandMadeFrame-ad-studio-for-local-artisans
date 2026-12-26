@@ -35,7 +35,7 @@ This list is a copy taken from those files. The files are what the app uses.
 | errors.fileTooBig | This file is too big. Photos can be up to 20 MB and videos up to 4 MB. | यह फ़ाइल बहुत बड़ी है। फ़ोटो 20 MB तक और वीडियो 4 MB तक हो सकता है। |
 | errors.link | That link could not be used. It must go straight to a picture or video and start with https. | यह लिंक काम नहीं आया। लिंक सीधे फ़ोटो या वीडियो का हो और https से शुरू हो। |
 | errors.uploadFailed | Your file could not be added. Please try again. | आपकी फ़ाइल नहीं जुड़ पाई। कृपया फिर से कोशिश करें। |
-| errors.accessCode | Please reload the page and enter the access code. | कृपया पेज दोबारा खोलिए और एक्सेस कोड डालिए। |
+| errors.login | Please reload the page and sign in. | कृपया पेज दोबारा खोलिए और साइन इन कीजिए। |
 | addPhoto | Add a photo of your work | अपने काम की फ़ोटो जोड़ें |
 | addPhotoShort | Photo | फ़ोटो |
 | linkHint | You can also paste a picture or video link in the box below. | आप नीचे वाले बॉक्स में फ़ोटो या वीडियो का लिंक भी चिपका सकते हैं। |
@@ -44,7 +44,7 @@ This list is a copy taken from those files. The files are what the app uses.
 | yourFile | Your file | आपकी फ़ाइल |
 | yourPhoto | Your photo | आपकी फ़ोटो |
 | download | Download | डाउनलोड करें |
-| slow | A video can take a few minutes. | वीडियो बनने में कुछ मिनट लग सकते हैं। |
+| slow | This can take a minute. | इसमें एक मिनट लग सकता है। |
 | stop | Stop | रोकें |
 | stopped | Stopped. Work already done may still be charged. | रोक दिया गया। जो काम हो चुका है, उसका पैसा कट सकता है। |
 | confirmTitle | Shall I go ahead? This may use credit. | क्या मैं आगे बढ़ूँ? इसमें क्रेडिट खर्च हो सकता है। |
@@ -69,9 +69,11 @@ This list is a copy taken from those files. The files are what the app uses.
 | noChats | No past chats yet. | अभी कोई पुरानी चैट नहीं है। |
 | finishFirst | Finish or stop the current task before opening another chat. | दूसरी चैट खोलने से पहले अभी वाला काम पूरा होने दें या रोक दें। |
 | takingLong | This is taking longer than usual. You can wait, or press Stop. | इसमें रोज़ से ज़्यादा समय लग रहा है। आप रुक सकते हैं, या रोकें दबा सकते हैं। |
-| accessPrompt | Enter the access code you were given | आपको दिया गया एक्सेस कोड डालिए |
-| accessEnter | Continue | आगे बढ़ें |
-| accessWrong | That code is not right. Please check it. | यह कोड सही नहीं है। कृपया दोबारा देखिए। |
+| loginPrompt | Sign in with the details you were given | आपको दी गई जानकारी से साइन इन कीजिए |
+| loginId | Login ID | लॉगिन आईडी |
+| password | Password | पासवर्ड |
+| signIn | Sign in | साइन इन करें |
+| loginWrong | The ID or password is not right. Please check them. | आईडी या पासवर्ड सही नहीं है। कृपया दोबारा देखिए। |
 
 ## ಕನ್ನಡ (kn)
 
@@ -104,7 +106,7 @@ This list is a copy taken from those files. The files are what the app uses.
 | errors.fileTooBig | This file is too big. Photos can be up to 20 MB and videos up to 4 MB. | ಈ ಫೈಲ್ ತುಂಬಾ ದೊಡ್ಡದು. ಫೋಟೋ 20 MB ವರೆಗೆ ಮತ್ತು ವೀಡಿಯೊ 4 MB ವರೆಗೆ ಇರಬಹುದು. |
 | errors.link | That link could not be used. It must go straight to a picture or video and start with https. | ಆ ಲಿಂಕ್ ಬಳಸಲು ಆಗಲಿಲ್ಲ. ಅದು ನೇರವಾಗಿ ಚಿತ್ರ ಅಥವಾ ವೀಡಿಯೊಗೆ ಹೋಗಬೇಕು ಮತ್ತು https ಇಂದ ಶುರುವಾಗಬೇಕು. |
 | errors.uploadFailed | Your file could not be added. Please try again. | ನಿಮ್ಮ ಫೈಲ್ ಸೇರಿಸಲು ಆಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ. |
-| errors.accessCode | Please reload the page and enter the access code. | ದಯವಿಟ್ಟು ಪುಟವನ್ನು ಮತ್ತೆ ತೆರೆದು ಪ್ರವೇಶ ಕೋಡ್ ಹಾಕಿ. |
+| errors.login | Please reload the page and sign in. | ದಯವಿಟ್ಟು ಪುಟವನ್ನು ಮತ್ತೆ ತೆರೆದು ಸೈನ್ ಇನ್ ಮಾಡಿ. |
 | addPhoto | Add a photo of your work | ನಿಮ್ಮ ಕೆಲಸದ ಫೋಟೋ ಸೇರಿಸಿ |
 | addPhotoShort | Photo | ಫೋಟೋ |
 | linkHint | You can also paste a picture or video link in the box below. | ಕೆಳಗಿನ ಬಾಕ್ಸ್‌ನಲ್ಲಿ ಚಿತ್ರ ಅಥವಾ ವೀಡಿಯೊ ಲಿಂಕ್ ಕೂಡ ಅಂಟಿಸಬಹುದು. |
@@ -113,7 +115,7 @@ This list is a copy taken from those files. The files are what the app uses.
 | yourFile | Your file | ನಿಮ್ಮ ಫೈಲ್ |
 | yourPhoto | Your photo | ನಿಮ್ಮ ಫೋಟೋ |
 | download | Download | ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ |
-| slow | A video can take a few minutes. | ವೀಡಿಯೊ ತಯಾರಾಗಲು ಕೆಲವು ನಿಮಿಷ ಆಗಬಹುದು. |
+| slow | This can take a minute. | ಇದಕ್ಕೆ ಒಂದು ನಿಮಿಷ ಆಗಬಹುದು. |
 | stop | Stop | ನಿಲ್ಲಿಸಿ |
 | stopped | Stopped. Work already done may still be charged. | ನಿಲ್ಲಿಸಲಾಗಿದೆ. ಈಗಾಗಲೇ ಆದ ಕೆಲಸಕ್ಕೆ ಹಣ ಕಡಿತವಾಗಬಹುದು. |
 | confirmTitle | Shall I go ahead? This may use credit. | ಮುಂದುವರಿಸಲೇ? ಇದಕ್ಕೆ ಕ್ರೆಡಿಟ್ ಖರ್ಚಾಗಬಹುದು. |
@@ -138,9 +140,11 @@ This list is a copy taken from those files. The files are what the app uses.
 | noChats | No past chats yet. | ಇನ್ನೂ ಯಾವುದೇ ಹಳೆಯ ಚಾಟ್ ಇಲ್ಲ. |
 | finishFirst | Finish or stop the current task before opening another chat. | ಬೇರೆ ಚಾಟ್ ತೆರೆಯುವ ಮೊದಲು ಈಗಿನ ಕೆಲಸ ಮುಗಿಯಲಿ ಅಥವಾ ನಿಲ್ಲಿಸಿ. |
 | takingLong | This is taking longer than usual. You can wait, or press Stop. | ಇದು ಎಂದಿಗಿಂತ ಹೆಚ್ಚು ಸಮಯ ತೆಗೆದುಕೊಳ್ಳುತ್ತಿದೆ. ಕಾಯಬಹುದು, ಅಥವಾ ನಿಲ್ಲಿಸಿ ಒತ್ತಬಹುದು. |
-| accessPrompt | Enter the access code you were given | ನಿಮಗೆ ಕೊಟ್ಟ ಪ್ರವೇಶ ಕೋಡ್ ಹಾಕಿ |
-| accessEnter | Continue | ಮುಂದುವರಿಸಿ |
-| accessWrong | That code is not right. Please check it. | ಆ ಕೋಡ್ ಸರಿಯಿಲ್ಲ. ದಯವಿಟ್ಟು ಪರಿಶೀಲಿಸಿ. |
+| loginPrompt | Sign in with the details you were given | ನಿಮಗೆ ಕೊಟ್ಟ ವಿವರಗಳಿಂದ ಸೈನ್ ಇನ್ ಮಾಡಿ |
+| loginId | Login ID | ಲಾಗಿನ್ ಐಡಿ |
+| password | Password | ಪಾಸ್‌ವರ್ಡ್ |
+| signIn | Sign in | ಸೈನ್ ಇನ್ ಮಾಡಿ |
+| loginWrong | The ID or password is not right. Please check them. | ಐಡಿ ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್ ಸರಿಯಿಲ್ಲ. ದಯವಿಟ್ಟು ಪರಿಶೀಲಿಸಿ. |
 
 ## मराठी (mr)
 
@@ -173,7 +177,7 @@ This list is a copy taken from those files. The files are what the app uses.
 | errors.fileTooBig | This file is too big. Photos can be up to 20 MB and videos up to 4 MB. | ही फाइल खूप मोठी आहे. फोटो 20 MB पर्यंत आणि व्हिडिओ 4 MB पर्यंत चालेल. |
 | errors.link | That link could not be used. It must go straight to a picture or video and start with https. | ती लिंक वापरता आली नाही. ती थेट फोटो किंवा व्हिडिओची असावी आणि https ने सुरू व्हावी. |
 | errors.uploadFailed | Your file could not be added. Please try again. | तुमची फाइल जोडता आली नाही. कृपया पुन्हा प्रयत्न करा. |
-| errors.accessCode | Please reload the page and enter the access code. | कृपया पान पुन्हा उघडा आणि प्रवेश कोड टाका. |
+| errors.login | Please reload the page and sign in. | कृपया पान पुन्हा उघडा आणि साइन इन करा. |
 | addPhoto | Add a photo of your work | तुमच्या कामाचा फोटो जोडा |
 | addPhotoShort | Photo | फोटो |
 | linkHint | You can also paste a picture or video link in the box below. | खालच्या चौकटीत तुम्ही फोटो किंवा व्हिडिओची लिंकही पेस्ट करू शकता. |
@@ -182,7 +186,7 @@ This list is a copy taken from those files. The files are what the app uses.
 | yourFile | Your file | तुमची फाइल |
 | yourPhoto | Your photo | तुमचा फोटो |
 | download | Download | डाउनलोड करा |
-| slow | A video can take a few minutes. | व्हिडिओ बनायला काही मिनिटं लागू शकतात. |
+| slow | This can take a minute. | याला एक मिनिट लागू शकतं. |
 | stop | Stop | थांबवा |
 | stopped | Stopped. Work already done may still be charged. | थांबवलं. आधी झालेल्या कामाचे पैसे कापले जाऊ शकतात. |
 | confirmTitle | Shall I go ahead? This may use credit. | पुढे जाऊ का? यासाठी क्रेडिट खर्च होऊ शकतं. |
@@ -207,6 +211,8 @@ This list is a copy taken from those files. The files are what the app uses.
 | noChats | No past chats yet. | अजून एकही जुनी चॅट नाही. |
 | finishFirst | Finish or stop the current task before opening another chat. | दुसरी चॅट उघडण्याआधी सध्याचं काम पूर्ण होऊ द्या किंवा थांबवा. |
 | takingLong | This is taking longer than usual. You can wait, or press Stop. | याला नेहमीपेक्षा जास्त वेळ लागतोय. तुम्ही थांबून पाहू शकता, किंवा थांबवा दाबू शकता. |
-| accessPrompt | Enter the access code you were given | तुम्हाला दिलेला प्रवेश कोड टाका |
-| accessEnter | Continue | पुढे जा |
-| accessWrong | That code is not right. Please check it. | तो कोड बरोबर नाही. कृपया तपासा. |
+| loginPrompt | Sign in with the details you were given | तुम्हाला दिलेल्या माहितीने साइन इन करा |
+| loginId | Login ID | लॉगिन आयडी |
+| password | Password | पासवर्ड |
+| signIn | Sign in | साइन इन करा |
+| loginWrong | The ID or password is not right. Please check them. | आयडी किंवा पासवर्ड बरोबर नाही. कृपया तपासा. |

@@ -1,18 +1,19 @@
 # Artisan Ad Studio
 
-A chat app that helps local artisans turn a phone photo of their work into a well-presented picture or short video, in English, Hindi, Kannada or Marathi. Built on the fal Agent SDK.
+A chat app that helps local artisans turn a phone photo of their work into a well-presented picture, in English, Hindi, Kannada or Marathi. Built on the fal Agent SDK.
 
 ## Version 1
 - Chat with streamed replies, and clickable examples to start
 - Attach a photo or short video, or paste a direct link to one
 - Agent questions as large buttons, with free text
 - Your photo shown beside each new picture
-- "Make it a video", with a yes/no confirmation first
 - Progress card, Stop button and downloads
 - Past chats: new, list, reopen
 - Four languages
 - Plain-language errors, retry, and recovery after a refresh
-- Rate limit, upload limit and an optional access code
+- Rate limit, upload limit and an optional login
+
+Video is built but switched off (`VIDEO_ENABLED` in `lib/media.ts`), because the fal key for this assignment has no video models. It has only been tried with the fake agent.
 
 ## Version 2 (in priority order)
 1. **Voice input:** speak instead of typing.
@@ -39,7 +40,7 @@ npm run dev                  # http://localhost:3000
 |---|---|---|
 | `FAL_KEY` | For real use | fal key with the AGENT permission preset. Server only |
 | `PRACTICE_MODE` | No | `true` uses the fake agent: no key or credit needed. Local use only |
-| `APP_ACCESS_CODE` | No | If set, visitors must enter it. Set it on any public link |
+| `APP_LOGIN_ID`, `APP_PASSWORD` | No | A login for visitors. Set both on any public link |
 
 ## Using the real agent
 1. Add credit to your fal account.
@@ -58,18 +59,18 @@ npm run dev                  # http://localhost:3000
 ## Deploying to Vercel
 1. Push the repository to GitHub.
 2. In Vercel, import it as a new project.
-3. Add `FAL_KEY` and `APP_ACCESS_CODE` as environment variables. Leave `PRACTICE_MODE` unset.
+3. Add `FAL_KEY`, `APP_LOGIN_ID` and `APP_PASSWORD` as environment variables. Leave `PRACTICE_MODE` unset.
 4. Run `npm run setup-skill` once from your computer, with the same fal account.
 5. Deploy, then test on a phone.
 
 Things to know:
-- Requests are limited to about 4.5 MB, so videos are capped at 4 MB.
+- Requests are limited to about 4.5 MB, so video uploads are capped at 4 MB.
 - A connection lasts 5 minutes at most. The browser reconnects to the same task.
 - The rate limit counts each server instance separately, so it is only a light brake. Your credit balance is the only hard limit.
 
 ## Live link
 - Address: _not deployed yet_
-- Access code: _share it privately, not in this file_
+- Login ID and password: _send them privately, not in this file_
 
 ## Where things are
 | Path | Contents |
@@ -78,5 +79,5 @@ Things to know:
 | `components/` | Screens. `useChat.ts` holds the chat logic |
 | `lib/` | fal calls (`agent.ts`), fake agent, history, limits |
 | `locales/` | All on-screen text. See [TRANSLATIONS.md](TRANSLATIONS.md) |
-| `proxy.ts` | Access code check |
+| `proxy.ts` | Login check |
 | `scripts/` | Skill setup and command-line tests |

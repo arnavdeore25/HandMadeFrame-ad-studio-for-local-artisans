@@ -93,3 +93,13 @@
 | First real run through the app succeeded | - | Upload, one request, a refresh mid-task, result beside the original and download all worked. One upload and one create request; one image, $0.046. |
 | The reply says the picture "will appear above", but it appears below | The agent does not know the screen layout | Open. Fix in `agent-instructions.md`. |
 | "Make it a video" still shows, but the issued key has no video models | The key rules arrived after the feature was built | Open. Hide the button. |
+
+## Login and fixes before submission
+
+| What happened | Cause | Fix or status |
+|---|---|---|
+| GoStudio asked for a login ID and password | Only an access code existed | Replaced with a login (`APP_LOGIN_ID`, `APP_PASSWORD`). |
+| "Make it a video" showed with no video models | Key rules | Hidden by `VIDEO_ENABLED = false`. The video code is kept. |
+| The reply said the picture was "above" | The agent cannot see the screen | Instruction added. Not yet checked with a new real reply. |
+| The issued key ran out of credit | fal replied: exhausted balance, minutes after a successful run. This project's two images cost about $0.09 by fal's figures | **Open.** Ask GoStudio for a top-up. |
+| The updated instructions were not saved to fal | The account is locked | **Open.** Run `npm run setup-skill` once credit is back. |

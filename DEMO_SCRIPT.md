@@ -1,8 +1,8 @@
 # Demo script (about 4 minutes)
 
-**Before recording:** add credit, run `npm run setup-skill`, and have one real product photo ready. Use a phone-width window. Rehearse once, as the real agent's questions may differ from those below.
+**Before recording:** run `npm run setup-skill`, sign in, and have one real product photo of your own ready. Use a phone-width window. Rehearse once, as the real agent's questions may differ from those below.
 
-If you record in practice mode instead, say so at the start: replies, pictures and video are fixed samples. Keep the banner visible.
+If you record in practice mode instead, say so at the start: replies and pictures are fixed samples. Keep the banner visible.
 
 | Time | Do | Say |
 |---|---|---|
@@ -13,7 +13,7 @@ If you record in practice mode instead, say so at the start: replies, pictures a
 | 1:40 | Show the progress card | "Progress, a timer and a Stop button." |
 | 2:00 | Compare the two pictures | "The original sits beside the result, to check the item is unchanged." |
 | 2:20 | Type a mixed request, e.g. "background thoda festive karo" | "People mix languages, and follow-ups keep the same photo." |
-| 2:50 | Tap "Make it a video", confirm, play, download | "Video costs more, so it asks first." |
+| 2:50 | Download the new picture | "Ready to post. Video is built but off, as this key has no video models." |
 | 3:25 | Refresh during a task | "The task is saved first, so it is picked up again, not sent twice." |
 | 3:45 | Open History, then close | "Past work is kept in the browser. Next would be voice input, because typing is the biggest barrier left." |
 

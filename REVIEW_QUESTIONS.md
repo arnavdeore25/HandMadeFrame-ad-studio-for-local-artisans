@@ -31,7 +31,7 @@ The agent code was not in the newer releases I checked (1.11.0-alpha.6 and 1.11.
 The instructions ask for an edit of the uploaded photo, and the screen shows both side by side. Neither guarantees it.
 
 **What limits spending?**
-One task at a time, confirmation before video, a per-visitor rate limit, upload limits and an optional access code. The rate limit is weak: it is in memory.
+One task at a time, one image per request on the cheapest allowed models, a per-visitor rate limit, upload limits and a login. The rate limit is weak: it is in memory.
 
 **How are uploads handled?**
 The browser shrinks large photos, `/api/upload` checks type and size again, then stores the file on fal. 4 MB is the cap, to fit hosting limits.
@@ -43,10 +43,10 @@ It was enough for history and recovery, with no login. The cost: history stays i
 A fake agent returning the same data shape as the real one. It proves the screens and recovery logic, not the fal connection.
 
 **What is the biggest risk?**
-No successful real run yet. In particular, fal's docs do not say clearly how a video cost approval arrives.
+The edit can change small details of the product, and real questions and languages are barely tested. The editing model is set by instructions only.
 
-**How does the access code work?**
-`proxy.ts` blocks every `/api` route without the right cookie. `/api/access` sets it, and limits guesses.
+**How does the login work?**
+`proxy.ts` blocks every `/api` route without the right cookie. `/api/login` sets it after checking the ID and password, and limits guesses. The cookie holds a hash, not the password.
 
 **What would you do next?**
 Test against real fal, then voice input, and a shared store for the rate limit.
