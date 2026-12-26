@@ -69,8 +69,8 @@ Things to know:
 - The rate limit counts each server instance separately, so it is only a light brake. Your credit balance is the only hard limit.
 
 ## Live link
-- Address: _not deployed yet_
-- Login ID and password: _send them privately, not in this file_
+- Address: https://hand-made-frame-ad-studio-for-local.vercel.app
+- Login ID and password: 
 
 ## Where things are
 | Path | Contents |

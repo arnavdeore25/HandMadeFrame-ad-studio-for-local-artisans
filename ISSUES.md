@@ -73,7 +73,7 @@
 | What happened | Cause | Fix or status |
 |---|---|---|
 | A new picture's buttons were still partly hidden after the first fix | The text box was taller than the buttons, making the bottom bar thicker | Fixed. Checked at 320, 390 and 1280 px wide. |
-| The app is not deployed | Deployment needs the owner's accounts and approval | Open. Steps are in README.md. |
+| The app is not deployed | Deployment needs the owner's accounts and approval | Deployed to Vercel. Login and API protection checked from outside; a signed-in run is still to be tested. |
 | The demo script has not been rehearsed with the real agent | The account is locked | Open. |
 | `AGENTS.md` appeared and was committed | `next dev` generates it | Harmless. Kept. It can be deleted, but `next dev` will write it again. |
 
