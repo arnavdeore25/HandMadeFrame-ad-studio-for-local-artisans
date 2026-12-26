@@ -90,3 +90,6 @@
 | First real photo edit succeeded | - | One image from `google/nano-banana-2.1/edit`, the intended model, costing $0.048. Run from the command line, not yet through the app. |
 | The edit was close but not identical to the product | Generative editing redraws the item | **Open.** Shell pattern and carved lines held. The eye changed, the clay looks glossier, and the far legs and underside differ. The side-by-side view matters; do not promise an exact copy. |
 | Downloading real results was untested | - | fal's file host allows browser downloads (checked the response header). Not yet clicked in the app. |
+| First real run through the app succeeded | - | Upload, one request, a refresh mid-task, result beside the original and download all worked. One upload and one create request; one image, $0.046. |
+| The reply says the picture "will appear above", but it appears below | The agent does not know the screen layout | Open. Fix in `agent-instructions.md`. |
+| "Make it a video" still shows, but the issued key has no video models | The key rules arrived after the feature was built | Open. Hide the button. |
