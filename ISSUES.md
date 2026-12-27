@@ -104,3 +104,4 @@
 | The issued key ran out of credit | fal replied: exhausted balance, minutes after a successful run. This project's two images cost about $0.09 by fal's figures | **Open.** Ask GoStudio for a top-up. |
 | The updated instructions were not saved to fal | The account is locked | **Open.** Run `npm run setup-skill` once credit is back. |
 | The sign-in screen had no way to change the language (found on the live site) | The language button was only in the chat header | Added the button to the sign-in screen. |
+| The key works again | GoStudio recharged the fal account | Resolved. `npm run setup-skill` succeeded, so the latest instructions are saved. This closes the two rows about the lock. |
