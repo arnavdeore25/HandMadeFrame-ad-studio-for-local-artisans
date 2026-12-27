@@ -6,7 +6,6 @@ Built for potters, weavers, candle and jewellery makers, painters and woodworker
 
 ## Try it
 **Live app:** https://hand-made-frame-ad-studio-for-local.vercel.app
-The login ID and password are sent by email.
 
 1. Choose a language, then sign in.
 2. Tap **Add a photo of your work**.
