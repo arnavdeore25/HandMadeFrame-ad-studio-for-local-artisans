@@ -29,8 +29,3 @@ Local artisans (potters, weavers, candle and jewellery makers, painters, woodwor
 - A real edit kept the shell pattern and carving of a clay turtle, but changed its eye and surface shine.
 - Most testing used a fake agent. On real fal, one photo edit works end to end; questions and language quality are unproven.
 - Keeping the product unchanged relies on instructions and the user's own check. It is not guaranteed.
-
-## What I learned
-- _[Fill in: something about the user or product]_
-- _[Fill in: something technical]_
-- _[Fill in: what you would do differently]_
