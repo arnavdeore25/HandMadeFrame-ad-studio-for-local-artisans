@@ -27,17 +27,6 @@ Each new picture uses fal credit (about $0.05 per edit in testing).
 - Plain-language errors, retry, and recovery after a refresh
 - Login, rate limit and upload limits
 
-**Video:** built but switched off (`VIDEO_ENABLED` in `lib/media.ts`), because the fal key for this assignment has no video models. It has only been tried with a fake agent. Short videos can still be attached, but the image models cannot edit them.
-
-## Version 2 (in priority order)
-1. **Voice input:** speak instead of typing.
-2. **More languages:** more artisans can use it in their own words.
-3. **Model selection:** choose between quality, speed and cost.
-4. **One-click brand styles:** every product photo looks like it belongs to the same shop.
-5. **Accounts with server-side history:** keep your work when you change phones.
-6. **Batch variants and platform sizes:** one photo, ready for every place you post.
-7. **Audio:** videos with sound.
-
 ## Architecture
 ```mermaid
 flowchart LR
@@ -66,16 +55,6 @@ sequenceDiagram
 ```
 
 **Stack:** Next.js (App Router), strict TypeScript, plain CSS with Tailwind for colours only, `@fal-ai/client`. No database: chats are kept in the browser.
-
-## Key decisions
-| Decision | Why |
-|---|---|
-| Start a task and watch it in two separate requests | The task ID is saved before anything can go wrong, so a refresh picks it up again |
-| A repeat-safe key is saved before sending | A retry after a bad connection does not start a second paid task |
-| Instructions live in a fal **skill** ([agent-instructions.md](agent-instructions.md)) | The SDK has no system prompt field |
-| Original and result side by side | Image editing can change small details, so the maker checks before posting |
-| The server trims fal's replies to one small shape (`Snapshot`) | The screens stay simple, and a fake agent can stand in for testing |
-| `@fal-ai/client` pinned to `1.11.0-alpha.4` | The newer releases checked (`1.11.0-alpha.6`, `1.11.0`) did not include the agent |
 
 ## Protecting the fal credit
 - The key stays on the server. It is never sent to the browser.
@@ -120,7 +99,7 @@ npm run dev                  # http://localhost:3000
 | `npm run typecheck` | Type check |
 | `npm run build`, `npm start` | Production build and server |
 
-**Deploying:** import the repository into Vercel, add `FAL_KEY`, `APP_LOGIN_ID` and `APP_PASSWORD`, and deploy. Vercel limits requests to about 4.5 MB (so video uploads are capped at 4 MB) and connections to 5 minutes, after which the browser reconnects to the same task.
+**Deploying:** import the repository into Vercel, add `FAL_KEY`, `APP_LOGIN_ID` and `APP_PASSWORD`, and deploy. Vercel limits requests to about 4.5 MB and connections to 5 minutes, after which the browser reconnects to the same task.
 
 ## Project layout
 | Path | Contents |
@@ -132,8 +111,3 @@ npm run dev                  # http://localhost:3000
 | `locales/` | All on-screen text, one file per language |
 | `proxy.ts` | Login check for the API |
 | `scripts/` | Skill setup and command-line test |
-
-## More
-- [WRITEUP.md](WRITEUP.md): user problems, choices and what was left out
-- [DEMO_SCRIPT.md](DEMO_SCRIPT.md): the demo walkthrough
-- [REVIEW_QUESTIONS.md](REVIEW_QUESTIONS.md): questions about the code, with answers
